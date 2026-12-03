@@ -592,3 +592,45 @@ input[type="range"] { accent-color: var(--ruri); width: 140px; }
 .review-card .seg.wide button { font-size: 13px; padding: 8px 4px; }
 .weak-list { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 10px; }
 .weak-list summary { cursor: pointer; font-weight: 700; font-size: 14px; }
+
+/* アニ耳 — Focus overlay v0.1. Add after css/app.css. No JS or data changes. */
+#app .today {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+  padding: clamp(16px,4vw,26px);
+  box-shadow: var(--shadow);
+}
+#app .today::before { opacity: .38; }
+#app .today .ep-no { color: var(--ruri); }
+#app .today .ep-title { font-size: clamp(1.75rem,6vw,2.35rem); line-height: 1.2; }
+#app .today .ep-sub { color: var(--ink-2); font-size: 1rem; }
+#app .today .flow { color: var(--ink-2); line-height: 1.5; }
+#app .today [data-act="start"] { min-height: 52px; margin-top: .45rem; border-radius: 15px; }
+#app .today .goal-line { gap: .5rem 1rem; padding-top: .7rem; border-top: 1px solid var(--line); margin-top: .9rem; }
+#app .tabbar .tab { min-height: 52px; }
+#app .tabbar .tab.on { font-weight: 800; }
+#app .tabbar .tab.on svg { background: var(--ruri-soft); border-radius: 8px; box-shadow: 0 0 0 4px var(--ruri-soft); }
+#overlay .runner .q-head { font-size: 1rem; font-weight: 800; }
+#overlay .runner .q-prompt { background: var(--card); border: 1px solid var(--line); border-radius: 18px; gap: .75rem; padding: clamp(.85rem,4vw,1.25rem); }
+#overlay .runner .q-prompt .jp-big { font-size: clamp(3rem,17vw,5.5rem); }
+#overlay .runner .q-prompt .jp-word { font-size: clamp(1.9rem,8vw,2.65rem); overflow-wrap:anywhere; }
+#overlay .runner .q-prompt .q-sent { font-size: clamp(1.25rem,5.5vw,1.6rem); overflow-wrap: anywhere; }
+#overlay .runner .q-prompt .audio-btn.big { width: 64px; height: 64px; border-radius: 18px; }
+#overlay .runner .q-prompt .audio-btn.big svg { width: 30px; height: 30px; }
+#overlay .runner :is(.audio-btn,.voice-btn,.opt,.tok,.mbtn,.ans-in) { min-width: 44px; min-height: 44px; }
+#overlay .runner .opts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#overlay .runner .opts.one { grid-template-columns: minmax(0,1fr); }
+#overlay .runner .opt { min-height: 50px; border-radius: 14px; box-shadow: none; overflow-wrap: anywhere; }
+#overlay .runner .opt.sel-ok { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+#overlay .runner .opt.sel-bad { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+#overlay .runner .feedback { max-height: min(65dvh,32rem); overflow-y: auto; overscroll-behavior: contain; }
+#overlay .runner .feedback .in { gap:.65rem; }
+#overlay .runner .feedback .reveal { border:1px solid var(--line); border-radius:14px; padding:.7rem; background:var(--card); }
+#overlay .runner .feedback [data-act="cont"] { min-height: 48px; margin-top: .15rem; }
+@media (max-width: 360px) {
+  #overlay .runner .opts .opt { padding-inline: .6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #overlay .runner :is(.opt,.audio-btn,.stamp-pop) { animation: none; transition: none; }
+}
